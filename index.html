@@ -1,0 +1,1753 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Jammm 🤍</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    background: #f4f3ed;
+    color: #101511;
+    overflow-x: hidden;
+}
+
+/* FLOATING BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.leaf {
+    position: absolute;
+    font-size: 25px;
+    opacity: .12;
+    animation: float 12s infinite ease-in-out;
+}
+
+.leaf:nth-child(1) {
+    left: 8%;
+    top: 15%;
+}
+
+.leaf:nth-child(2) {
+    right: 10%;
+    top: 25%;
+    animation-delay: 2s;
+}
+
+.leaf:nth-child(3) {
+    left: 20%;
+    bottom: 15%;
+    animation-delay: 4s;
+}
+
+.leaf:nth-child(4) {
+    right: 20%;
+    bottom: 20%;
+    animation-delay: 6s;
+}
+
+@keyframes float {
+    0%,100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(-30px) rotate(10deg);
+    }
+}
+
+/* OPENING */
+
+.welcome {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.welcome-box {
+    max-width: 700px;
+    animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tiny {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 12px;
+    color: #187447;
+    font-weight: 600;
+}
+
+.welcome h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(55px, 13vw, 110px);
+    line-height: .9;
+    margin: 25px 0;
+}
+
+.welcome h1 span {
+    color: #187447;
+}
+
+.welcome p {
+    color: #666;
+    max-width: 530px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.open-btn {
+    margin-top: 35px;
+    padding: 16px 32px;
+    border: none;
+    border-radius: 50px;
+    background: #101511;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.open-btn:hover {
+    background: #187447;
+    transform: translateY(-3px);
+}
+
+/* MAIN */
+
+.main {
+    display: none;
+    max-width: 1200px;
+    margin: auto;
+    padding: 70px 20px;
+}
+
+.top {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.top h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(35px, 6vw, 55px);
+    margin: 15px 0;
+}
+
+.top p {
+    color: #777;
+}
+
+/* MOODS */
+
+.moods {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.mood {
+    border: 1px solid #d8d8d1;
+    background: rgba(255,255,255,.8);
+    padding: 10px 17px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: .25s;
+    font-family: inherit;
+}
+
+.mood:hover,
+.mood.active {
+    background: #187447;
+    color: white;
+    border-color: #187447;
+}
+
+/* RANDOM */
+
+.random-area {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 45px;
+}
+
+.random {
+    border: 1px solid #a00000;
+    color: #a00000;
+    background: transparent;
+    padding: 13px 25px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.random:hover {
+    background: #a00000;
+    color: white;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,.88);
+    border: 1px solid #e1e1da;
+    border-radius: 22px;
+    padding: 27px;
+    min-height: 245px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 45px rgba(0,0,0,.1);
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(24,116,71,.08);
+    right: -30px;
+    top: -30px;
+}
+
+.number {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #999;
+}
+
+.icon {
+    font-size: 38px;
+    margin: 25px 0 15px;
+}
+
+.card h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.card small {
+    color: #888;
+}
+
+/* SPECIAL RED */
+
+.card.red {
+    background: #a00000;
+    color: white;
+    border: none;
+}
+
+.card.red::after {
+    background: rgba(255,255,255,.12);
+}
+
+.card.red .number,
+.card.red small {
+    color: #f1cccc;
+}
+
+/* BLACK */
+
+.card.black {
+    background: #111;
+    color: white;
+    border: none;
+}
+
+.card.black::after {
+    background: rgba(255,255,255,.07);
+}
+
+.card.black .number,
+.card.black small {
+    color: #aaa;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    margin-top: 80px;
+    padding: 30px;
+    color: #888;
+    font-size: 13px;
+}
+
+footer strong {
+    color: #187447;
+}
+
+/* MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(5,10,7,.75);
+    backdrop-filter: blur(10px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 20;
+}
+
+.modal-box {
+    background: #fafaf6;
+    max-width: 600px;
+    width: 100%;
+    border-radius: 28px;
+    padding: 45px;
+    text-align: center;
+    position: relative;
+    animation: pop .35s ease;
+}
+
+@keyframes pop {
+    from {
+        transform: scale(.85);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.close {
+    position: absolute;
+    top: 17px;
+    right: 22px;
+    font-size: 27px;
+    cursor: pointer;
+    color: #888;
+}
+
+.modal-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.modal-box h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 31px;
+    margin-bottom: 20px;
+}
+
+.message {
+    color: #555;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+/* SECRET */
+
+.secret {
+    margin: 70px auto 0;
+    text-align: center;
+}
+
+.secret button {
+    background: #111;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 13px 23px;
+    cursor: pointer;
+}
+
+.secret button:hover {
+    background: #187447;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    .main {
+        padding: 50px 14px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        min-height: 210px;
+    }
+
+    .modal-box {
+        padding: 38px 23px;
+    }
+
+    .message {
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="leaf">🌿</div>
+    <div class="leaf">🍃</div>
+    <div class="leaf">🌱</div>
+    <div class="leaf">🌿</div>
+</div>
+
+
+<!-- WELCOME -->
+
+<section class="welcome" id="welcome">
+
+    <div class="welcome-box">
+
+        <div class="tiny">
+            From Jiji 🤍
+        </div>
+
+        <h1>
+            For My<br>
+            <span>Jammm.</span>
+        </h1>
+
+        <p>
+            Not a gift you can hold,
+            not a place you can physically visit —
+            just a little corner of the internet
+            made especially for you.
+        </p>
+
+        <button class="open-btn" onclick="enter()">
+            Open your little world 🤍
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- MAIN -->
+
+<main class="main" id="main">
+
+    <div class="top">
+
+        <div class="tiny">
+            A little something for you
+        </div>
+
+        <h2>
+            How are you feeling today, Jammm?
+        </h2>
+
+        <p>
+            Pick whatever feels closest to you.
+        </p>
+
+    </div>
+
+
+    <div class="moods">
+
+        <button class="mood active"
+        onclick="filterCards('all',this)">
+        ✨ Everything
+        </button>
+
+        <button class="mood"
+        onclick="filterCards('sad',this)">
+        🥺 Sad
+        </button>
+
+        <button class="mood"
+        onclick="filterCards('happy',this)">
+        🥰 Happy
+        </button>
+
+        <button class="mood"
+        onclick="filterCards('tired',this)">
+        😴 Tired
+        </button>
+
+        <button class="mood"
+        onclick="filterCards('angry',this)">
+        😤 Annoyed
+        </button>
+
+        <button class="mood"
+        onclick="filterCards('bored',this)">
+        😶 Bored
+        </button>
+
+        <button class="mood"
+        onclick="filterCards('comfort',this)">
+        🫂 Comfort
+        </button>
+
+    </div>
+
+
+    <div class="random-area">
+
+        <button class="random" onclick="randomCard()">
+            🎁 Give me a random one
+        </button>
+
+    </div>
+
+
+    <div class="cards" id="cards"></div>
+
+
+    <div class="secret">
+
+        <button onclick="secretMessage()">
+            Don't click this 👀
+        </button>
+
+    </div>
+
+
+    <footer>
+
+        Made with care by <strong>Jiji</strong> 🤍
+
+        <br><br>
+
+        🇧🇹 Bhutan → Australia 🇦🇺
+
+    </footer>
+
+</main>
+
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-box">
+
+        <div class="close" onclick="closeModal()">×</div>
+
+        <div class="modal-icon" id="modalIcon"></div>
+
+        <h2 id="modalTitle"></h2>
+
+        <div class="message" id="modalMessage"></div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   CARDS
+========================= */
+
+const cards = [
+
+{
+title:"Open when you're sad",
+icon:"🥺",
+category:"sad",
+message:`Hey Jammm.
+
+You don't have to pretend that you're okay all the time.
+
+If today is difficult, let it be difficult.
+
+Rest.
+Breathe.
+Take your time.
+
+One bad day doesn't erase all the good things waiting for you.
+
+Be gentle with yourself today. 🤍`
+},
+
+{
+title:"Open when you're happy",
+icon:"🥰",
+category:"happy",
+message:`WAIT.
+
+You're happy?!
+
+Then please enjoy it properly. 😂
+
+Don't overthink it.
+Don't look for what's going to go wrong.
+
+Just enjoy this moment.
+
+You deserve happy days, Jammm.`
+},
+
+{
+title:"Open when you're tired",
+icon:"😴",
+category:"tired",
+message:`You have permission to stop.
+
+You don't have to be productive every minute.
+
+Put the phone away for a little while.
+
+Drink some water.
+
+Rest your brain.
+
+Tomorrow can deal with tomorrow. 🤍`
+},
+
+{
+title:"Open when you're annoyed",
+icon:"😤",
+category:"angry",
+message:`Okay.
+
+Before you send that angry message...
+
+BREATHE. 😭
+
+Give yourself a minute.
+
+You can be angry without letting anger make every decision for you.
+
+Now breathe again.`
+},
+
+{
+title:"Open when you're bored",
+icon:"😶",
+category:"bored",
+message:`Congratulations.
+
+You've reached the stage of boredom where you're opening random cards made by Jiji. 😂
+
+Honestly?
+
+Respect.
+
+Now go find something interesting.`
+},
+
+{
+title:"Open when you need a hug",
+icon:"🫂",
+category:"comfort",
+message:`Come here.
+
+No talking.
+
+No explaining.
+
+Just...
+
+🫂
+
+A very long virtual hug.
+
+Stay for as long as you need.`
+},
+
+{
+title:"Open when you're overthinking",
+icon:"🧠",
+category:"sad",
+message:`Hey.
+
+Your brain is creating problems that haven't happened yet.
+
+Come back to right now.
+
+Take a breath.
+
+You don't need to solve tomorrow tonight.
+
+One thing at a time.`
+},
+
+{
+title:"Open when you need motivation",
+icon:"🔥",
+category:"comfort",
+message:`You don't need to feel ready.
+
+Start small.
+
+Do one thing.
+
+Then another.
+
+Progress doesn't always look dramatic.
+
+Sometimes it just looks like trying again.`
+},
+
+{
+title:"Open when you need a laugh",
+icon:"😂",
+category:"happy",
+message:`This card contains extremely important information.
+
+...
+
+You are required to smile immediately.
+
+That's the entire message.
+
+😂`
+},
+
+{
+title:"Open when you can't sleep",
+icon:"🌙",
+category:"tired",
+message:`Your brain at 2 AM:
+
+"Let's remember something embarrassing from three years ago."
+
+NO.
+
+Go to sleep. 😭
+
+Tomorrow-you will thank you.`
+},
+
+{
+title:"Open when you feel lonely",
+icon:"🌧️",
+category:"sad",
+message:`Loneliness can make everything feel bigger.
+
+But feeling alone doesn't mean you're forgotten.
+
+Take care of yourself tonight.
+
+Tomorrow may feel different. 🤍`
+},
+
+{
+title:"Open when something good happens",
+icon:"🎉",
+category:"happy",
+message:`STOP.
+
+I need you to celebrate this.
+
+Whatever happened...
+
+YOU DID THAT.
+
+Take the win.
+
+You earned it. 🥹`
+},
+
+{
+title:"Open when you doubt yourself",
+icon:"🌱",
+category:"comfort",
+message:`Look at how far you've already come.
+
+You probably don't give yourself enough credit.
+
+You don't need to be perfect.
+
+You just need to keep becoming.`
+},
+
+{
+title:"Open when you're disappointed",
+icon:"🌧️",
+category:"sad",
+message:`It's okay.
+
+You cared about it.
+
+That's why it hurts.
+
+Give yourself time.
+
+One disappointment isn't the end of your story.`
+},
+
+{
+title:"Open when you need confidence",
+icon:"🖤",
+category:"comfort",
+style:"black",
+message:`Stand tall.
+
+Fix your clothes.
+
+Look in the mirror.
+
+And remember:
+
+You don't need everyone to approve of you.
+
+Walk like you belong there.
+
+Because you do. 🖤`
+},
+
+{
+title:"Open when you're choosing an outfit",
+icon:"🖤",
+category:"bored",
+style:"black",
+message:`Important fashion announcement:
+
+Wear whatever makes you feel good.
+
+But if you're wearing black...
+
+I'm already imagining the expensive energy. 🖤`
+},
+
+{
+title:"Open when you need expensive energy",
+icon:"💎",
+category:"happy",
+style:"red",
+message:`Jammm.
+
+Today you are not allowed to give cheap energy.
+
+Stand straight.
+
+Fix your outfit.
+
+Walk confidently.
+
+You are the whole package.
+
+EXPENSIVE ENERGY ONLY. ❤️`
+},
+
+{
+title:"Open when you need reassurance",
+icon:"🤍",
+category:"comfort",
+message:`You don't need to have everything figured out.
+
+You don't need to be perfect.
+
+You don't need to impress everyone.
+
+You are allowed to simply be yourself.
+
+That's enough.`
+},
+
+{
+title:"Open when you feel like giving up",
+icon:"🌱",
+category:"sad",
+message:`Please don't decide your future on your worst day.
+
+Rest first.
+
+Try again later.
+
+Ask for help if you need it.
+
+You don't have to solve everything today.`
+},
+
+{
+title:"Open when you're hungry",
+icon:"🍜",
+category:"bored",
+message:`This is not a love letter.
+
+This is an emergency announcement.
+
+GO EAT SOMETHING.
+
+Your stomach has waited long enough. 😭`
+},
+
+{
+title:"Open when you're proud of yourself",
+icon:"🏆",
+category:"happy",
+message:`Pause.
+
+Don't immediately move to the next thing.
+
+Look at what you accomplished.
+
+You worked for this.
+
+Be proud of yourself.`
+},
+
+{
+title:"Open when you need peace",
+icon:"🕊️",
+category:"comfort",
+message:`Nothing has to be solved this second.
+
+Let the world wait.
+
+Take a breath.
+
+Relax your shoulders.
+
+Give yourself a quiet moment.`
+},
+
+{
+title:"Open when you're being dramatic",
+icon:"🎭",
+category:"bored",
+message:`Jammm.
+
+Please.
+
+The drama. 😂
+
+Take a breath.
+
+Everything is probably going to be okay.
+
+Now stop being dramatic.`
+},
+
+{
+title:"Open when you need courage",
+icon:"🦁",
+category:"comfort",
+message:`Being brave doesn't mean being fearless.
+
+It means moving forward even when you're nervous.
+
+You've got this.
+
+Go.`
+},
+
+{
+title:"Open when you're excited",
+icon:"⚡",
+category:"happy",
+message:`I love excited people.
+
+Don't overthink it.
+
+Enjoy the excitement.
+
+Let yourself look forward to things.
+
+You deserve that feeling.`
+},
+
+{
+title:"Open when you feel stuck",
+icon:"🧩",
+category:"sad",
+message:`Change one small thing.
+
+Stand up.
+
+Walk outside.
+
+Write something down.
+
+Talk to someone.
+
+Small movement can create big changes.`
+},
+
+{
+title:"Open when you need hope",
+icon:"🌅",
+category:"sad",
+message:`You don't know how the story ends.
+
+So don't decide the ending yet.
+
+Things change.
+
+People grow.
+
+Life surprises us.
+
+Keep going.`
+},
+
+{
+title:"Open when you need to hear 'I'm proud of you'",
+icon:"🏆",
+category:"happy",
+message:`I'm proud of you.
+
+Not just when you win.
+
+I'm proud of you when you keep trying.
+
+When you get back up.
+
+When you keep moving.
+
+That counts too. 🤍`
+},
+
+{
+title:"Open when you want a compliment",
+icon:"✨",
+category:"happy",
+message:`Here's your compliment:
+
+You have something about you that makes people want to know you better.
+
+That's rare.
+
+Don't underestimate it.`
+},
+
+{
+title:"Open when you need a fresh start",
+icon:"🌱",
+category:"comfort",
+message:`You are allowed to start again.
+
+New day.
+
+New attempt.
+
+New plan.
+
+You haven't ruined everything.
+
+Start wherever you are.`
+},
+
+{
+title:"Open when you need to breathe",
+icon:"🌿",
+category:"comfort",
+message:`Inhale.
+
+Hold.
+
+Exhale.
+
+Again.
+
+Slow down.
+
+You don't have to carry everything at once.`
+},
+
+{
+title:"Open when you're nervous",
+icon:"🫶",
+category:"comfort",
+message:`You can be nervous and still do it.
+
+You don't need perfect confidence.
+
+Just take the next step.
+
+You've got more ability than you think.`
+},
+
+{
+title:"Open when you feel forgotten",
+icon:"🌷",
+category:"sad",
+message:`Being busy doesn't mean being forgotten.
+
+People can care about you even when they're not beside you.
+
+Don't let silence convince you otherwise.`
+},
+
+{
+title:"Open when you want something random",
+icon:"🎁",
+category:"bored",
+message:`Random fact:
+
+Octopuses have three hearts.
+
+Why?
+
+I have no idea.
+
+But now you know. 😂`
+},
+
+{
+title:"Open when you want a virtual kiss",
+icon:"💋",
+category:"comfort",
+style:"red",
+message:`Mwah.
+
+💋
+
+One virtual kiss from Jiji.
+
+Handle it carefully. ❤️`
+},
+
+{
+title:"Open when you miss Jiji",
+icon:"💌",
+category:"comfort",
+message:`Okay...
+
+You caught me.
+
+Here's your tiny piece of Jiji.
+
+No matter how far away we are,
+
+I hope this makes you smile for a second. 🤍`
+},
+
+{
+title:"Open when you need to feel appreciated",
+icon:"❤️",
+category:"comfort",
+style:"red",
+message:`You don't need to accomplish something huge to deserve appreciation.
+
+The little things you do matter.
+
+The way you keep going matters.
+
+You matter. ❤️`
+},
+
+{
+title:"Open when you need someone to believe in you",
+icon:"🤝",
+category:"comfort",
+message:`Even if you don't believe in yourself today,
+
+borrow some belief from me.
+
+I'll give you some until you can make your own again.`
+},
+
+{
+title:"Open when you wake up",
+icon:"☀️",
+category:"happy",
+message:`Good morning, Jammm.
+
+Drink some water.
+
+Stretch.
+
+Take your time.
+
+You have another day ahead of you.
+
+Make something good out of it. 🤍`
+},
+
+{
+title:"Open before you sleep",
+icon:"🌙",
+category:"tired",
+message:`Goodnight.
+
+Whatever happened today is finished.
+
+Tomorrow gets another chance.
+
+Let your mind rest.
+
+Sleep well, Jammm. 🤍`
+},
+
+{
+title:"Open when you need a distraction",
+icon:"🎲",
+category:"bored",
+message:`Challenge:
+
+Look around you.
+
+Find the nearest object.
+
+Give it the most ridiculous name you can think of.
+
+Congratulations.
+
+You're distracted. 😂`
+},
+
+{
+title:"Open when you're lazy",
+icon:"🛋️",
+category:"tired",
+message:`Okay.
+
+You may be lazy for a little while.
+
+But please don't accidentally turn five minutes into five hours. 😭
+
+Do one tiny thing first.`
+},
+
+{
+title:"Open when you feel insecure",
+icon:"🪞",
+category:"sad",
+message:`Your brain isn't always a reliable narrator.
+
+The things you dislike about yourself may not even be noticeable to anyone else.
+
+Be kinder to yourself.
+
+Please. 🤍`
+},
+
+{
+title:"Open when you need to hear something nice",
+icon:"🌷",
+category:"comfort",
+message:`Someone thinks you're pretty special.
+
+Someone is genuinely rooting for you.
+
+Someone hopes you're taking care of yourself.
+
+That someone is Jiji. 🤍`
+},
+
+{
+title:"Open when you're celebrating",
+icon:"🥂",
+category:"happy",
+style:"red",
+message:`This is your official permission to celebrate loudly.
+
+Enjoy the moment.
+
+Take pictures.
+
+Smile.
+
+You earned this one. ❤️`
+},
+
+{
+title:"Open when you need a reminder",
+icon:"🔔",
+category:"comfort",
+message:`Reminder:
+
+Eat.
+
+Sleep.
+
+Drink water.
+
+Take breaks.
+
+And stop being so hard on yourself.`
+},
+
+{
+title:"Open when you need patience",
+icon:"🌿",
+category:"comfort",
+message:`Some things take time.
+
+Don't punish yourself because you're not where you want to be yet.
+
+Keep growing.
+
+Your timing doesn't have to look like anyone else's.`
+},
+
+{
+title:"Open when you need to feel special",
+icon:"💎",
+category:"happy",
+style:"red",
+message:`Some people are ordinary to the world,
+
+but extraordinary to a few people.
+
+You are one of those people.
+
+Remember that. ❤️`
+},
+
+{
+title:"Open when the day feels too much",
+icon:"🌧️",
+category:"sad",
+message:`You don't have to fix your entire life tonight.
+
+Just get through this moment.
+
+Then the next.
+
+That's enough for now.`
+},
+
+{
+title:"Open when you want a tiny love note",
+icon:"💌",
+category:"comfort",
+style:"red",
+message:`Dear Jammm,
+
+You are one of those unexpected people who became important.
+
+I'm really glad you did.
+
+That's all.
+
+— Jiji ❤️`
+},
+
+{
+title:"Open when the distance feels annoying",
+icon:"🌏",
+category:"sad",
+message:`Bhutan to Australia is a seriously ridiculous distance.
+
+I agree.
+
+But until teleportation exists,
+
+we'll keep finding little ways to feel close.
+
+Like this. 🤍`
+},
+
+{
+title:"Open when you need to remember you're human",
+icon:"🤍",
+category:"comfort",
+message:`You're allowed to mess up.
+
+You're allowed to change your mind.
+
+You're allowed to have bad days.
+
+You are human.
+
+And that's okay.`
+},
+
+{
+title:"Open when you want to talk",
+icon:"💬",
+category:"comfort",
+message:`You don't always need the perfect words.
+
+If something is bothering you, say it.
+
+If you're happy, say it.
+
+If you're confused, say it.
+
+You don't have to carry everything silently.`
+},
+
+{
+title:"Open when you need rest",
+icon:"🛌",
+category:"tired",
+message:`Rest is not laziness.
+
+You are a person.
+
+Not a machine.
+
+Give yourself permission to stop for a while. 🤍`
+},
+
+{
+title:"Open when you're excited about something",
+icon:"🎈",
+category:"happy",
+message:`Tell me you're excited without telling me you're excited.
+
+Actually...
+
+Never mind.
+
+Just enjoy it. 😂
+
+I hope whatever you're looking forward to is even better than you imagined.`
+},
+
+{
+title:"Open when you need a little luck",
+icon:"🍀",
+category:"happy",
+message:`Emergency luck delivery:
+
+🍀 🍀 🍀
+
+There.
+
+Now go do your thing.
+
+You've got this.`
+},
+
+{
+title:"Open when you need to smile",
+icon:"😊",
+category:"happy",
+message:`Quick check:
+
+Are you smiling?
+
+No?
+
+Try again.
+
+🙂
+
+There.
+
+Better.`
+},
+
+{
+title:"Open when you feel overwhelmed",
+icon:"🫂",
+category:"comfort",
+message:`Stop for a second.
+
+One thing at a time.
+
+You don't have to answer every problem simultaneously.
+
+Pick the most important thing.
+
+Start there.`
+},
+
+{
+title:"Open when you need a little chaos",
+icon:"🌀",
+category:"bored",
+message:`Stand up.
+
+Do one dramatic spin.
+
+Sit down.
+
+Congratulations.
+
+You've accomplished absolutely nothing.
+
+But at least you're less bored. 😂`
+},
+
+{
+title:"Open when you need expensive energy",
+icon:"💰",
+category:"happy",
+style:"red",
+message:`Today's rule:
+
+No cheap energy.
+
+Good posture.
+
+Good outfit.
+
+Good mindset.
+
+Walk around like your confidence costs money. ❤️`
+},
+
+{
+title:"Open when you feel like nobody understands",
+icon:"🌙",
+category:"sad",
+message:`Sometimes explaining yourself can feel exhausting.
+
+You don't have to make everyone understand you.
+
+The right people will listen.
+
+Until then, be patient with yourself.`
+},
+
+{
+title:"Open when you want to dream",
+icon:"☁️",
+category:"comfort",
+message:`Close your eyes for a moment.
+
+Imagine a future that makes you genuinely excited.
+
+Not perfect.
+
+Just peaceful.
+
+Keep that picture somewhere in your mind.
+
+Work toward it slowly.`
+},
+
+{
+title:"Open when you need one last reminder",
+icon:"🤍",
+category:"comfort",
+message:`You are doing better than you think.
+
+You're allowed to rest.
+
+You're allowed to grow slowly.
+
+You're allowed to have difficult days.
+
+Keep going, Jammm.
+
+And take care of yourself. 🤍`
+}
+
+];
+
+
+/* DISPLAY */
+
+const container = document.getElementById("cards");
+
+function displayCards(category = "all") {
+
+    container.innerHTML = "";
+
+    cards.forEach((card,index) => {
+
+        if(category !== "all" && card.category !== category)
+            return;
+
+        const element = document.createElement("div");
+
+        element.className = "card";
+
+        if(card.style === "red")
+            element.classList.add("red");
+
+        if(card.style === "black")
+            element.classList.add("black");
+
+        element.innerHTML = `
+            <div class="number">
+                CARD ${String(index+1).padStart(2,"0")}
+            </div>
+
+            <div class="icon">
+                ${card.icon}
+            </div>
+
+            <h3>
+                ${card.title}
+            </h3>
+
+            <small>
+                Tap to open
+            </small>
+        `;
+
+        element.onclick = () => openCard(card);
+
+        container.appendChild(element);
+
+    });
+}
+
+
+/* OPEN */
+
+function openCard(card) {
+
+    document.getElementById("modalIcon").textContent =
+        card.icon;
+
+    document.getElementById("modalTitle").textContent =
+        card.title;
+
+    document.getElementById("modalMessage").textContent =
+        card.message;
+
+    document.getElementById("modal").style.display =
+        "flex";
+}
+
+
+/* CLOSE */
+
+function closeModal() {
+    document.getElementById("modal").style.display =
+        "none";
+}
+
+
+/* ENTER */
+
+function enter() {
+
+    document.getElementById("welcome").style.display =
+        "none";
+
+    document.getElementById("main").style.display =
+        "block";
+
+    window.scrollTo(0,0);
+}
+
+
+/* FILTER */
+
+function filterCards(category,button) {
+
+    document.querySelectorAll(".mood")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    displayCards(category);
+}
+
+
+/* RANDOM */
+
+function randomCard() {
+
+    const card =
+        cards[Math.floor(Math.random()*cards.length)];
+
+    openCard(card);
+}
+
+
+/* SECRET */
+
+function secretMessage() {
+
+    openCard({
+
+        icon:"👀",
+
+        title:"You actually clicked it.",
+
+        message:
+`I knew you would.
+
+😂
+
+Okay, Jammm...
+
+Here's the secret:
+
+Take care of yourself.
+
+Eat properly.
+Sleep properly.
+Don't overthink everything.
+And remember that somewhere far away,
+
+Jiji is quietly cheering for you. 🤍`
+
+    });
+}
+
+
+/* OUTSIDE CLICK */
+
+document.getElementById("modal")
+.addEventListener("click",function(e){
+
+    if(e.target === this)
+        closeModal();
+
+});
+
+
+/* ESCAPE */
+
+document.addEventListener("keydown",function(e){
+
+    if(e.key === "Escape")
+        closeModal();
+
+});
+
+
+/* START */
+
+displayCards();
+
+</script>
+
+</body>
+</html>
+```
